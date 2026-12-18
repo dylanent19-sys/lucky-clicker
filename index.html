@@ -2,62 +2,62 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucky Clicker - AI Miner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lucky Miner</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body { background-color: #0f0f0f; color: white; font-family: Arial, sans-serif; text-align: center; padding: 20px; }
-        .balance { font-size: 48px; color: #00ff00; margin: 20px 0; }
-        .btn { background: linear-gradient(45deg, #00ff00, #008000); border: none; padding: 15px 30px; font-size: 20px; border-radius: 10px; cursor: pointer; width: 100%; margin-bottom: 10px; }
-        .btn:disabled { background: #333; color: #666; }
-        .feed { background: #1a1a1a; padding: 10px; height: 100px; overflow-y: hidden; position: relative; margin-top: 20px; }
-        .feed-item { font-size: 12px; color: #aaa; margin-bottom: 5px; animation: fadein 2s; }
-        @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+        body { background-color: #000; color: white; font-family: Arial, sans-serif; text-align: center; padding: 20px; margin: 0; }
+        .balance { font-size: 48px; color: #00ff00; margin: 20px 0; font-weight: bold; }
+        .btn { background: linear-gradient(90deg, #00ff00, #008000); border: none; padding: 15px 30px; font-size: 20px; border-radius: 10px; cursor: pointer; width: 90%; margin-bottom: 10px; }
+        .feed { background: #1a1a1a; padding: 10px; height: 100px; overflow-y: hidden; position: relative; margin-top: 20px; font-size: 12px; color: #aaa; }
     </style>
 </head>
 <body>
-    <h2>LUCKY MINER</h2>
+    <h2>LUCKY MINER 🪙</h2>
     <div class="balance" id="score">0</div>
     <p>Goal: 10,000 Tokens</p>
     
-    <!-- The Main Button -->
     <button class="btn" id="mineBtn" onclick="mine()">MINE TOKENS</button>
     <p id="status">Ready to mine.</p>
 
-    <!-- Fake Activity Feed -->
     <div class="feed" id="liveFeed"></div>
 
     <script>
+        // Initialize Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
         let balance = 0;
-        const goal = 10000;
         
         function mine() {
-            // The Scam: Diminishing returns to force upgrades
-            if (balance > 5000) {
-                alert("Network Congestion! Upgrade to VIP to mine more.");
+            if (balance >= 10000) {
+                alert("Goal reached! You are now eligible for withdrawal.");
                 return;
             }
             
             balance += 100;
             document.getElementById('score').innerText = balance;
-            
-            // Simulate network delay
             document.getElementById('status').innerText = "Mining...";
+            
+            // Haptic feedback for that satisfying "click" feel
+            tg.HapticFeedback.impactOccurred('light'); 
+            
             setTimeout(() => {
                 document.getElementById('status').innerText = "Ready to mine.";
-            }, 500);
+            }, 200);
         }
 
-        // Fake Withdrawals to create hype
+        // Fake activity feed
         const names = ["James", "Sarah", "Mike", "Alex", "Chris"];
         setInterval(() => {
             const name = names[Math.floor(Math.random() * names.length)];
             const div = document.createElement('div');
-            div.className = 'feed-item';
             div.innerText = `${name} just cashed out 10,000 Tokens!`;
+            div.style.color = "#00ff00";
             const feed = document.getElementById('liveFeed');
             feed.prepend(div);
             if (feed.children.length > 5) feed.lastChild.remove();
-        }, 3000);
+        }, 4000);
     </script>
 </body>
 </html>
