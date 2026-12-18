@@ -2,403 +2,62 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Lucky Miner | VIP Access</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Clicker - AI Miner</title>
     <style>
-        :root {
-            --bg-color: #0f0f13;
-            --card-bg: #1a1a24;
-            --primary: #00ff9d;
-            --secondary: #7000ff;
-            --text-main: #ffffff;
-            --text-muted: #8b8b9e;
-            --danger: #ff4757;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
-        
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            overflow-x: hidden;
-        }
-
-        /* Header */
-        header {
-            text-align: center;
-            margin-bottom: 20px;
-            width: 100%;
-        }
-        h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-        .subtitle { color: var(--text-muted); font-size: 0.8rem; margin-top: 5px; }
-
-        /* Main Card */
-        .dashboard {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 25px;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .balance-label { color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
-        .balance-amount { 
-            font-size: 3rem; 
-            font-weight: 900; 
-            color: var(--primary); 
-            margin: 10px 0;
-            text-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
-        }
-        .goal { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 15px; }
-
-        /* Progress Bar */
-        .progress-container {
-            width: 100%;
-            height: 10px;
-            background: #2a2a35;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--secondary), var(--primary));
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-
-        /* Buttons */
-        .btn {
-            width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.1s, opacity 0.2s;
-            text-transform: uppercase;
-        }
-        .btn:active { transform: scale(0.98); }
-        
-        .btn-mine {
-            background: var(--primary);
-            color: #000;
-            box-shadow: 0 0 15px rgba(0, 255, 157, 0.4);
-        }
-        .btn-mine:disabled { background: #333; color: #666; box-shadow: none; cursor: not-allowed; }
-
-        .btn-upgrade {
-            background: transparent;
-            border: 2px solid var(--secondary);
-            color: var(--secondary);
-            margin-top: 10px;
-        }
-        .btn-upgrade:hover { background: rgba(112, 0, 255, 0.1); }
-
-        /* Status & Loader */
-        .status {
-            height: 20px;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            margin-top: 15px;
-        }
-        .loader {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-            border-top-color: transparent;
-            animation: spin 1s linear infinite;
-            margin-right: 8px;
-            vertical-align: middle;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* Fake Live Feed */
-        .feed {
-            width: 100%;
-            max-width: 400px;
-            background: rgba(0,0,0,0.2);
-            border-radius: 10px;
-            padding: 10px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            overflow: hidden;
-            position: relative;
-            height: 40px;
-        }
-        .feed-item {
-            white-space: nowrap;
-            animation: slideIn 0.5s ease-out;
-        }
-        .highlight { color: var(--primary); font-weight: bold; }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Upgrade Modal */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
-            display: none; justify-content: center; align-items: center; z-index: 100;
-        }
-        .modal {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 20px;
-            width: 85%;
-            max-width: 350px;
-            text-align: center;
-            border: 1px solid var(--secondary);
-        }
-        .modal h2 { margin-bottom: 10px; color: var(--secondary); }
-        .price { font-size: 2rem; font-weight: bold; margin: 15px 0; }
-        .features { list-style: none; text-align: left; margin: 20px 0; color: var(--text-muted); font-size: 0.9rem; }
-        .features li::before { content: "✓ "; color: var(--primary); }
-        .close-modal { background: #333; color: white; margin-top: 10px; }
-
+        body { background-color: #0f0f0f; color: white; font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+        .balance { font-size: 48px; color: #00ff00; margin: 20px 0; }
+        .btn { background: linear-gradient(45deg, #00ff00, #008000); border: none; padding: 15px 30px; font-size: 20px; border-radius: 10px; cursor: pointer; width: 100%; margin-bottom: 10px; }
+        .btn:disabled { background: #333; color: #666; }
+        .feed { background: #1a1a1a; padding: 10px; height: 100px; overflow-y: hidden; position: relative; margin-top: 20px; }
+        .feed-item { font-size: 12px; color: #aaa; margin-bottom: 5px; animation: fadein 2s; }
+        @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
+    <h2>LUCKY MINER</h2>
+    <div class="balance" id="score">0</div>
+    <p>Goal: 10,000 Tokens</p>
+    
+    <!-- The Main Button -->
+    <button class="btn" id="mineBtn" onclick="mine()">MINE TOKENS</button>
+    <p id="status">Ready to mine.</p>
 
-    <header>
-        <h1>⛏️ Lucky Miner</h1>
-        <div class="subtitle">AI-Powered Blockchain Yield Farming</div>
-    </header>
-
-    <div class="dashboard">
-        <div class="balance-label">Current Balance</div>
-        <div class="balance-amount" id="tokenDisplay">0</div>
-        <div class="goal">Goal: 10,000 Tokens</div>
-        
-        <div class="progress-container">
-            <div class="progress-fill" id="progressBar"></div>
-        </div>
-
-        <button class="btn btn-mine" id="mineBtn" onclick="handleMine()">
-            Start Mining
-        </button>
-        
-        <div class="status" id="statusText">Connected to Node...</div>
-    </div>
-
-    <!-- Fake Social Proof -->
-    <div class="feed" id="liveFeed">
-        <!-- JS will populate this -->
-    </div>
-
-    <!-- Upgrade Modal -->
-    <div class="modal-overlay" id="upgradeModal">
-        <div class="modal">
-            <h2>VIP Access</h2>
-            <p>Unlock unlimited mining speed & bonuses.</p>
-            <div class="price">$5.00 <span style="font-size:0.8rem; color:#888;">USD</span></div>
-            <ul class="features">
-                <li>+50% Token Multiplier</li>
-                <li>Instant Withdrawals</li>
-                <li>No Advertisements</li>
-                <li>Priority Server Queue</li>
-            </ul>
-            <button class="btn btn-upgrade" onclick="processPayment()">Pay with Card</button>
-            <button class="btn close-modal" onclick="closeModal()">Maybe Later</button>
-        </div>
-    </div>
+    <!-- Fake Activity Feed -->
+    <div class="feed" id="liveFeed"></div>
 
     <script>
-        // --- CONFIGURATION ---
-        const TOKENS_PER_CLICK = 10;
-        const CASHOUT_GOAL = 10000;
-        const COOLDOWN_MS = 3600000; // 1 Hour
+        let balance = 0;
+        const goal = 10000;
         
-        // --- STATE ---
-        let userTokens = 0;
-        let isPremium = false;
-        let lastClickTime = 0;
-        let cooldownTimer = null;
-
-        // --- DOM ELEMENTS ---
-        const tokenDisplay = document.getElementById('tokenDisplay');
-        const progressBar = document.getElementById('progressBar');
-        const mineBtn = document.getElementById('mineBtn');
-        const statusText = document.getElementById('statusText');
-        const upgradeModal = document.getElementById('upgradeModal');
-        const liveFeed = document.getElementById('liveFeed');
-
-        // --- INITIALIZATION ---
-        window.onload = () => {
-            // Check local storage for persistence
-            const savedData = localStorage.getItem('luckyMinerData');
-            if (savedData) {
-                const data = JSON.parse(savedData);
-                userTokens = data.tokens;
-                isPremium = data.isPremium;
-                lastClickTime = data.lastClick;
-            }
-            
-            updateUI();
-            startFakeFeed();
-            
-            // Simulate loading
-            setTimeout(() => {
-                statusText.innerText = "Ready to mine.";
-                if(!isPremium) {
-                    mineBtn.disabled = true;
-                    mineBtn.innerText = "Upgrade to Mine";
-                    mineBtn.onclick = showUpgrade;
-                }
-            }, 1000);
-        };
-
-        // --- CORE LOGIC ---
-        function handleMine() {
-            if (!isPremium) {
-                showUpgrade();
+        function mine() {
+            // The Scam: Diminishing returns to force upgrades
+            if (balance > 5000) {
+                alert("Network Congestion! Upgrade to VIP to mine more.");
                 return;
             }
-
-            const now = Date.now();
-            const timeSinceLastClick = now - lastClickTime;
-
-            if (timeSinceLastClick < COOLDOWN_MS) {
-                const remainingSeconds = Math.ceil((COOLDOWN_MS - timeSinceLastClick) / 1000);
-                const minutes = Math.floor(remainingSeconds / 60);
-                statusText.innerHTML = `<span class="loader"></span> Syncing... (${minutes}m remaining)`;
-                
-                // Disable button visually
-                mineBtn.disabled = true;
-                mineBtn.innerText = `Wait ${minutes}m`;
-                
-                // Update timer every second
-                clearInterval(cooldownTimer);
-                cooldownTimer = setInterval(() => {
-                    const newRemaining = Math.ceil((COOLDOWN_MS - (Date.now() - lastClickTime)) / 1000);
-                    const m = Math.floor(newRemaining / 60);
-                    if (m > 0) {
-                        mineBtn.innerText = `Wait ${m}m`;
-                    } else {
-                        clearInterval(cooldownTimer);
-                        mineBtn.disabled = false;
-                        mineBtn.innerText = "MINE TOKENS ⛏️";
-                    }
-                }, 1000);
-                return;
-            }
-
-            // MINE!
-            mineBtn.disabled = true;
-            statusText.innerHTML = `<span class="loader"></span> Extracting blocks...`;
             
-            // Simulate network delay for realism
+            balance += 100;
+            document.getElementById('score').innerText = balance;
+            
+            // Simulate network delay
+            document.getElementById('status').innerText = "Mining...";
             setTimeout(() => {
-                userTokens += TOKENS_PER_CLICK;
-                lastClickTime = Date.now();
-                saveData();
-                updateUI();
-                
-                statusText.innerText = "Success! +10 Tokens";
-                mineBtn.innerText = "Next Block in 1h";
-                
-                // Reset button after 2 seconds
-                setTimeout(() => {
-                    mineBtn.disabled = false;
-                    mineBtn.innerText = "MINE TOKENS ⛏️";
-                }, 2000);
-
-            }, 800);
+                document.getElementById('status').innerText = "Ready to mine.";
+            }, 500);
         }
 
-        function updateUI() {
-            tokenDisplay.innerText = userTokens.toLocaleString();
-            const percentage = Math.min((userTokens / CASHOUT_GOAL) * 100, 100);
-            progressBar.style.width = `${percentage}%`;
-
-            if (userTokens >= CASHOUT_GOAL) {
-                mineBtn.innerText = "CLAIM REWARDS 🎉";
-                mineBtn.style.background = "#7000ff";
-            }
-        }
-
-        function saveData() {
-            localStorage.setItem('luckyMinerData', JSON.stringify({
-                tokens: userTokens,
-                isPremium,
-                lastClick: lastClickTime
-            }));
-        }
-
-        // --- UPGRADE FLOW ---
-        function showUpgrade() {
-            upgradeModal.style.display = 'flex';
-        }
-
-        function closeModal() {
-            upgradeModal.style.display = 'none';
-        }
-
-        function processPayment() {
-            // SIMULATED PAYMENT PROCESS
-            const btn = document.querySelector('.modal .btn-upgrade');
-            const originalText = btn.innerText;
-            btn.innerText = "Processing...";
-            btn.disabled = true;
-
-            setTimeout(() => {
-                isPremium = true;
-                saveData();
-                closeModal();
-                alert("✅ Payment Successful! Welcome to VIP.");
-                
-                // Unlock UI
-                mineBtn.disabled = false;
-                mineBtn.innerText = "MINE TOKENS ⛏️";
-                mineBtn.onclick = handleMine;
-                statusText.innerText = "VIP Mode Active";
-                
-                // Reset button state
-                btn.innerText = originalText;
-                btn.disabled = false;
-            }, 1500);
-        }
-
-        // --- FAKE SOCIAL PROOF ---
-        const fakeNames = ["Alex", "Sarah", "Mike", "Jenna", "David", "Emma", "Chris", "Olivia", "James", "Sophia"];
-        const fakeActions = [
-            "just cashed out <span class='highlight'>10,000 Tokens</span>!",
-            "unlocked <span class='highlight'>VIP Access</span>.",
-            "mined <span class='highlight'>+10 Tokens</span>.",
-            "reached <span class='highlight'>Level 1</span>."
-        ];
-
-        function startFakeFeed() {
-            setInterval(() => {
-                const name = fakeNames[Math.floor(Math.random() * fakeNames.length)];
-                const action = fakeActions[Math.floor(Math.random() * fakeActions.length)];
-                
-                const item = document.createElement('div');
-                item.className = 'feed-item';
-                item.innerHTML = `${name}: ${action}`;
-                
-                liveFeed.appendChild(item);
-                
-                // Remove old items to keep DOM light
-                if (liveFeed.children.length > 2) {
-                    liveFeed.removeChild(liveFeed.firstChild);
-                }
-            }, 4000); // New message every 4 seconds
-        }
+        // Fake Withdrawals to create hype
+        const names = ["James", "Sarah", "Mike", "Alex", "Chris"];
+        setInterval(() => {
+            const name = names[Math.floor(Math.random() * names.length)];
+            const div = document.createElement('div');
+            div.className = 'feed-item';
+            div.innerText = `${name} just cashed out 10,000 Tokens!`;
+            const feed = document.getElementById('liveFeed');
+            feed.prepend(div);
+            if (feed.children.length > 5) feed.lastChild.remove();
+        }, 3000);
     </script>
 </body>
 </html>
